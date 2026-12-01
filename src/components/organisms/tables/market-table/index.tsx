@@ -8,7 +8,7 @@ import TableMarketComponent from "./table";
 import ListMarketComponent from "./list";
 
 const MarketTableComponent = ({ page = 1, perPage = 50 }) => {
-  const { data } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["market"],
     queryFn: () =>
       useFetchData({
@@ -30,26 +30,32 @@ const MarketTableComponent = ({ page = 1, perPage = 50 }) => {
   };
 
   return (
-    <div className="lg:dark:bg-dark-gray-dark w-full lg:p-4  lg:border border-light-primary-light rounded-lg">
-      <p className="mb-8 text-light-primary-dark dark:text-dark-gray-lighter text-title p-2 lg:p-0 lg:mb-4">
-        Top markets
-      </p>
+    <>
+      {!isLoading ? (
+        <div className="lg:dark:bg-dark-gray-dark w-full lg:p-4  lg:border border-light-primary-light rounded-lg">
+          <p className="mb-8 text-light-primary-dark dark:text-dark-gray-lighter text-title p-2 lg:p-0 lg:mb-4">
+            Top markets
+          </p>
 
-      <SearchComponent
-        searchInputValue={inputValue}
-        onSearch={searchHandler}
-        placeHolder="search markets..."
-        inputClassName="mb-4 lg:mb-6 lg:w-1/3 lg:px-2 py-4 lg:dark:bg-dark-gray-darker"
-      />
+          <SearchComponent
+            searchInputValue={inputValue}
+            onSearch={searchHandler}
+            placeHolder="search markets..."
+            inputClassName="mb-4 lg:mb-6 lg:w-1/3 lg:px-2 py-4 lg:dark:bg-dark-gray-darker"
+          />
 
-      <div className="rounded-md border border-light-primary-light/50 overflow-hidden hidden lg:block">
-        <TableMarketComponent coins={filteredCoins} />
-      </div>
+          <div className="rounded-md border border-light-primary-light/50 overflow-hidden hidden lg:block">
+            <TableMarketComponent coins={filteredCoins} />
+          </div>
 
-      <div className="lg:hidden">
-        <ListMarketComponent coins={filteredCoins} />
-      </div>
-    </div>
+          <div className="lg:hidden max-h-[550px] overflow-y-auto">
+            <ListMarketComponent coins={filteredCoins} />
+          </div>
+        </div>
+      ) : (
+        <div>...loading</div>
+      )}
+    </>
   );
 };
 
