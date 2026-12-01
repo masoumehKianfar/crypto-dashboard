@@ -13,11 +13,11 @@ const NavLinksComponent = ({ href, children, active }: NavLinksProps) => {
   return (
     <Link
       href={href}
-      className={
+      className={`mr-2 ${
         active
           ? "text-blue-800 dark:text-blue-300 "
           : "text-black dark:text-blue-100"
-      }
+      }`}
     >
       {children}
     </Link>
