@@ -12,19 +12,24 @@ const TrendingCoinsComponent = () => {
   });
 
   return (
-    <div className="overflow-auto hide-scrollbar lg:border light:bg-light-gray-dark lg:border-light-primary-light lg:dark:bg-dark-gray-dark lg:rounded-md p-4">
-      <p className="mb-6 text-subtitle ">trending</p>
+    <div className="overflow-auto hide-scrollbar h-[550px] lg:h-full lg:absolute lg:inset-0 lg:border lg:border-light-primary-light lg:dark:bg-dark-gray-dark lg:rounded-md p-4 border-t border-light-primary-light">
+      <p className="mb-6 text-subtitle">trending</p>
+
       {data?.coins?.map((coin: TrendingCoin) => (
         <Card
           key={coin?.item?.coin_id}
-          className="lg:cursor-pointer mt-4 lg:mt-6 dark:bg-dark-gray-dark lg:border-none lg:dark:hover:bg-dark-primary-light/80"
+          className=" dark:shadow-none lg:cursor-pointer mt-4 lg:mt-6 dark:bg-dark-gray-dark lg:border-none lg:dark:hover:bg-dark-primary-light/80 hover:bg-light-gray-darker/50"
         >
           <CardContent className="flex items-center justify-between p-4">
             <div className="flex items-center justify-center">
-              <img
-                src={coin?.item?.large}
-                className="h-7 w-7 rounded-full mr-4 "
-              />
+              {coin?.item?.large ? (
+                <img
+                  src={coin?.item?.large}
+                  className="h-7 w-7 rounded-full mr-4 "
+                />
+              ) : (
+                <div className="w-7 h-7 rounded-full mr-4 bg-slate-50 border border-dark-primary-light"></div>
+              )}
 
               <div>
                 <p className="text-label font-semibold">{coin?.item?.name}</p>
