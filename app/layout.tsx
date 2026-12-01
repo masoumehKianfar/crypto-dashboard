@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} `}>
-      <body className="bg-light-gray-light text-light-primary-dark dark:bg-dark-gray-darker dark:text-dark-gray-lighter dark:grid-bg overflow-hidden">
+      <body className="bg-light-gray-light text-light-primary-dark dark:bg-dark-gray-darker dark:text-dark-gray-lighter overflow-hidden">
         <ReactQuery>{children}</ReactQuery>
       </body>
     </html>
