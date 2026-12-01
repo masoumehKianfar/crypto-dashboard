@@ -1,3 +1,4 @@
+"use client";
 import {
   Table,
   TableBody,
@@ -12,49 +13,64 @@ import { compactUsdFormat } from "@/src/utils/compact-usd-format";
 import { isPositiveChange } from "@/src/utils/is-positive-change";
 import { usdFormats } from "@/src/utils/usd-formats";
 import { tableHeader } from "./header-data";
+import PaginationComponent from "@/src/components/molecules/pagination";
+import { useState } from "react";
+import stringSlicer from "@/src/utils/string-slicer";
 
 interface TableMarketComponentProps {
   coins: CoinMarket[];
 }
 
 const TableMarketComponent = ({ coins }: TableMarketComponentProps) => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
+
+  const totalItems = coins?.length ?? 0;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * pageSize;
+  const paginatedCoins = coins?.slice(startIndex, startIndex + pageSize) ?? [];
+
   return (
     <div>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            {tableHeader.map((header, index) => (
-              <TableHead key={index}>{header}</TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
+      <div className="mb-2">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              {tableHeader.map((header, index) => (
+                <TableHead key={index}>{header}</TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
 
-        <TableBody>
-          {coins?.map((item: CoinMarket) => (
-            <TableRow key={item.id} className="cursor-pointer">
-              <TableCell>{item?.market_cap_rank}</TableCell>
+          <TableBody>
+            {paginatedCoins?.map((item: CoinMarket) => (
+              <TableRow key={item.id} className="cursor-pointer">
+                <TableCell>{item?.market_cap_rank}</TableCell>
 
-              <TableCell>
-                <div className="flex justify-start items-center">
-                  <img className="w-8 h-8 mr-4" src={item?.image} />
+                <TableCell>
+                  <div className="flex justify-start items-center">
+                    <img className="w-8 h-8 mr-4" src={item?.image} />
 
-                  <div className="flex flex-col justify-start items-start">
-                    <p className="text-lg font-semibold">{item?.name}</p>
+                    <div className="flex flex-col justify-start items-start">
+                      <p className="text-lg font-semibold" title={item?.name}>
+                        {stringSlicer({ text: item?.name, slice: 20 })}
+                      </p>
 
-                    <p className="text-xs dark:text-dark-gray-light text-light-primary-dark">
-                      {item?.symbol.toUpperCase()}
-                    </p>
+                      <p className="text-xs dark:text-dark-gray-light text-light-primary-dark">
+                        {item?.symbol.toUpperCase()}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </TableCell>
+                </TableCell>
 
-              <TableCell>
-                {usdFormats({ price: item?.current_price })}
-              </TableCell>
+                <TableCell>
+                  {usdFormats({ price: item?.current_price })}
+                </TableCell>
 
-              <TableCell>
-                <span
-                  className={`rounded-full px-2 py-1 inline-block w-16 text-center text-xs
+                <TableCell>
+                  <span
+                    className={`rounded-full px-2 py-1 inline-block w-16 text-center text-xs
                       ${
                         isPositiveChange({
                           value: item?.price_change_percentage_24h,
@@ -62,37 +78,47 @@ const TableMarketComponent = ({ coins }: TableMarketComponentProps) => {
                           ? "dark:bg-dark-success-light/20 dark:text-dark-success-light bg-light-success-light/20 text-light-success-light"
                           : "dark:bg-dark-error-light/20 dark:bg-dark-error-light bg-light-error-light/20 text-light-error-light"
                       }`}
-                >
+                  >
+                    {compactUsdFormat({
+                      value: item?.price_change_percentage_24h,
+                    })}
+                  </span>
+                </TableCell>
+
+                <TableCell>
                   {compactUsdFormat({
-                    value: item?.price_change_percentage_24h,
+                    value: item?.market_cap,
                   })}
-                </span>
-              </TableCell>
+                </TableCell>
 
-              <TableCell>
-                {compactUsdFormat({
-                  value: item?.market_cap,
-                })}
-              </TableCell>
+                <TableCell>{item?.total_volume}</TableCell>
 
-              <TableCell>{item?.total_volume}</TableCell>
+                <TableCell>
+                  <ResponsiveContainerchartComponent
+                    data={item?.sparkline_in_7d?.price ?? []}
+                    positive={isPositiveChange({
+                      value: item?.price_change_percentage_24h,
+                    })}
+                  />
+                </TableCell>
 
-              <TableCell>
-                <ResponsiveContainerchartComponent
-                  data={item?.sparkline_in_7d?.price ?? []}
-                  positive={isPositiveChange({
-                    value: item?.price_change_percentage_24h,
-                  })}
-                />
-              </TableCell>
-
-              <TableCell>
-                <button>*</button>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+                <TableCell>
+                  <button>*</button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+      <div className="py-2 border-t border-light-primary-light">
+        <PaginationComponent
+          currentPage={safePage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+          pageSize={pageSize}
+          setPageSize={setPageSize}
+        />
+      </div>
     </div>
   );
 };
