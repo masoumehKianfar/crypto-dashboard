@@ -1,27 +1,23 @@
 "use client";
-import NavLinksComponent from "../../atoms/nav-links";
 import ThemeToggle from "@/src/helper/toggle-theme";
-import { usePathname } from "next/navigation";
-import { headerRoots } from "./data";
+import NavigationMenuComponent from "./navigation-menu";
+import { Dispatch, SetStateAction } from "react";
+interface HeaderMenuProps {
+  showSidebar: boolean;
+  setShowSidebar: Dispatch<SetStateAction<boolean>>;
+}
 
-const HeaderComponent = () => {
-  const pathname = usePathname();
-
+const HeaderComponent = ({ showSidebar, setShowSidebar }: HeaderMenuProps) => {
   return (
-    <div className="w-full sticky top-0 z-50 flex justify-between items-center h-[80px] lg:px-24 px-4 backdrop-blur-xl shadow-md dark:shadow-white/10">
+    <div className="w-full fixed top-0 z-50 flex justify-between items-center h-[80px] lg:px-24 px-4 backdrop-blur-xl shadow-lg dark:shadow-white/10">
       <div className="lg:flex items-center justify-start  w-1/3 hidden">
-        {headerRoots.map((item) => (
-          <NavLinksComponent
-            href={item.href}
-            key={item.href}
-            active={pathname === item.href}
-          >
-            {item.title}
-          </NavLinksComponent>
-        ))}
+        <NavigationMenuComponent />
       </div>
 
-      <div className="flex lg:hidden items-center justify-start w-1/3">
+      <div
+        className="flex lg:hidden items-center justify-start w-1/3"
+        onClick={() => setShowSidebar(!showSidebar)}
+      >
         menu
       </div>
 
