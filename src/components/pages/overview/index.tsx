@@ -11,23 +11,23 @@ const OverviewComponent = () => {
           headTitle={
             "A professional crypto desk without writing a custom backend."
           }
-          paragraph={
-            "Market lists and SEO pages render on the server. Live prices stream from Binance in the browser. Watchlists stay on this device."
-          }
-          headTitleSize={`text-h3 lg:text-h2`}
-          paragraphSize={`text-body lg:text-h4`}
+          headTitleSize={`text-h3 lg:text-h1`}
         />
       </div>
 
-      <div className="w-full mt-4 mb-10">
+      <div className="w-full mt-4 mb-6 lg:mb-10">
         <CardsComponent />
       </div>
 
-      <div className="flex w-full lg:flex-row flex-col">
-        <div className=" w-full lg:mr-4">
+      <div className="flex w-full lg:flex-row flex-col ">
+        <div className="w-full lg:mr-4 lg:border border-light-primary-light rounded-lg dark:bg-dark-gray-dark">
+          <p className="mb-6 text-light-primary-dark dark:text-dark-gray-lighter text-title p-2 lg:p-4 lg:mb-0">
+            Top markets
+          </p>
           <MarketTableComponent />
         </div>
-        <div className=" w-full ">
+
+        <div className="lg:w-[320px] lg:shrink-0 lg:relative w-full lg:mt-0">
           <TrendingCoinsComponent />
         </div>
       </div>

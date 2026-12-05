@@ -1,6 +1,6 @@
 interface TitleProps {
   headTitle: string;
-  paragraph: string;
+  paragraph?: string;
   headTitleSize?: string;
   paragraphSize?: string;
 }
@@ -13,7 +13,11 @@ const TitleComponent = ({
 }: TitleProps) => {
   return (
     <div>
-      <p className={`lg:mb-2 mb-4 ${headTitleSize}`}>{headTitle}</p>
+      <p
+        className={`lg:mb-4 mb-4 lg:font-semibold tracking-tight ${headTitleSize}`}
+      >
+        {headTitle}
+      </p>
       <p className={paragraphSize}>{paragraph}</p>
     </div>
   );
