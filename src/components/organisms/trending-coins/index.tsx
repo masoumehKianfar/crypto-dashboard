@@ -1,15 +1,27 @@
 "use client";
 
 import { Card, CardContent } from "@/shadcn/components/ui/card";
-import { useFetchData } from "@/src/hooks/use-fetch-data";
+import { fetchData } from "@/src/lib/fetch-data";
 import { TrendingCoin } from "@/src/types/global-type";
 import { useQuery } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 
 const TrendingCoinsComponent = () => {
   const { data } = useQuery({
     queryKey: ["trending"],
-    queryFn: () => useFetchData({ path: "/search/trending", revalidate: 60 }),
+    queryFn: () => fetchData({ path: "/search/trending" }),
+    staleTime: 60_000,
+    refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
+    retry: (failurecount, error) => {
+      if (error instanceof Error && error.message.includes("429")) {
+        return false;
+      }
+      return failurecount < 1;
+    },
   });
+
+  const router = useRouter();
 
   return (
     <div className="overflow-auto hide-scrollbar h-[550px] lg:h-full lg:absolute lg:inset-0 lg:border lg:border-light-primary-light lg:dark:bg-dark-gray-dark lg:rounded-md p-4 border-t border-light-primary-light">
@@ -17,6 +29,9 @@ const TrendingCoinsComponent = () => {
 
       {data?.coins?.map((coin: TrendingCoin) => (
         <Card
+          onClick={() =>
+            router.push(`/markets/market?id=${coin?.item?.coin_id}`)
+          }
           key={coin?.item?.coin_id}
           className=" dark:shadow-none lg:cursor-pointer mt-4 lg:mt-6 dark:bg-dark-gray-dark lg:border-none lg:dark:hover:bg-dark-primary-light/80 hover:bg-light-gray-darker/50"
         >

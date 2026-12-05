@@ -2,7 +2,6 @@
 
 import FooterComponent from "@/src/components/organisms/footer";
 import HeaderComponent from "@/src/components/organisms/header";
-import MarketTickerComponent from "@/src/components/organisms/market-ticker";
 import SideBarComponent from "@/src/components/organisms/side-bar";
 import { PropsWithChildren, useState } from "react";
 
@@ -22,8 +21,6 @@ const Layout = ({ children }: PropsWithChildren) => {
           setShowSidebar={setShowSidebar}
         />
       )}
-
-      <MarketTickerComponent />
 
       <div className=" w-full px-2  lg:px-[100px] flex-1 pb-8">{children}</div>
 

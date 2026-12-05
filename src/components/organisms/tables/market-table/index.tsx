@@ -1,20 +1,28 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import { useFetchData } from "@/src/hooks/use-fetch-data";
 import { CoinMarket } from "@/src/types/global-type";
 import { useState } from "react";
 import SearchComponent from "@/src/components/molecules/search";
 import TableMarketComponent from "./table";
-import ListMarketComponent from "./list";
+import ListMarketComponent from "../../../molecules/lists/market-list";
+import { fetchData } from "@/src/lib/fetch-data";
 
 const MarketTableComponent = ({ page = 1, perPage = 50 }) => {
   const { data, isLoading } = useQuery({
     queryKey: ["market"],
     queryFn: () =>
-      useFetchData({
+      fetchData({
         path: `/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=${perPage}&page=${page}&sparkline=true&price_change_percentage=24h`,
-        revalidate: 60,
       }),
+    staleTime: 60_000,
+    refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
+    retry: (failurecount, error) => {
+      if (error instanceof Error && error.message.includes("429")) {
+        return false;
+      }
+      return failurecount < 1;
+    },
   });
 
   const [inputValue, setInputValue] = useState("");
@@ -32,11 +40,7 @@ const MarketTableComponent = ({ page = 1, perPage = 50 }) => {
   return (
     <>
       {!isLoading ? (
-        <div className="lg:dark:bg-dark-gray-dark w-full lg:p-4  lg:border border-light-primary-light rounded-lg">
-          <p className="mb-8 text-light-primary-dark dark:text-dark-gray-lighter text-title p-2 lg:p-0 lg:mb-4">
-            Top markets
-          </p>
-
+        <div className="lg:dark:bg-dark-gray-dark w-full lg:p-4 ">
           <SearchComponent
             searchInputValue={inputValue}
             onSearch={searchHandler}

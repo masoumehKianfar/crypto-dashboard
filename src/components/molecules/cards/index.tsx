@@ -1,6 +1,6 @@
 "use client";
 
-import { useFetchData } from "@/src/hooks/use-fetch-data";
+import { fetchData } from "@/src/lib/fetch-data";
 import { useQuery } from "@tanstack/react-query";
 import CardInfo from "./card";
 import { compactUsdFormat } from "@/src/utils/compact-usd-format";
@@ -9,7 +9,16 @@ import { perscentFormat } from "@/src/utils/percent-format";
 const CardsComponent = () => {
   const { data } = useQuery({
     queryKey: ["global"],
-    queryFn: () => useFetchData({ path: "/global", revalidate: 60 }),
+    queryFn: () => fetchData({ path: "/global" }),
+    staleTime: 60_000,
+    refetchInterval: 60_000,
+    refetchIntervalInBackground: false,
+    retry: (failurecount, error) => {
+      if (error instanceof Error && error.message.includes("429")) {
+        return false;
+      }
+      return failurecount < 1;
+    },
   });
 
   return (
