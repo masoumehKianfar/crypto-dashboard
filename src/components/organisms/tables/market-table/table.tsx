@@ -16,6 +16,7 @@ import { tableHeader } from "./header-data";
 import PaginationComponent from "@/src/components/molecules/pagination";
 import { useState } from "react";
 import stringSlicer from "@/src/utils/string-slicer";
+import { useRouter } from "next/navigation";
 
 interface TableMarketComponentProps {
   coins: CoinMarket[];
@@ -31,6 +32,8 @@ const TableMarketComponent = ({ coins }: TableMarketComponentProps) => {
   const startIndex = (safePage - 1) * pageSize;
   const paginatedCoins = coins?.slice(startIndex, startIndex + pageSize) ?? [];
 
+  const router = useRouter();
+
   return (
     <div>
       <div className="mb-2">
@@ -45,7 +48,11 @@ const TableMarketComponent = ({ coins }: TableMarketComponentProps) => {
 
           <TableBody>
             {paginatedCoins?.map((item: CoinMarket) => (
-              <TableRow key={item.id} className="cursor-pointer">
+              <TableRow
+                key={item.id}
+                className="cursor-pointer"
+                onClick={() => router.push(`/markets/market?id=${item.id}`)}
+              >
                 <TableCell>{item?.market_cap_rank}</TableCell>
 
                 <TableCell>
