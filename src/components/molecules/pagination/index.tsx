@@ -10,26 +10,9 @@ import {
   PaginationPrevious,
 } from "@/shadcn/components/ui/pagination";
 
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shadcn/components/ui/select";
-import { Dispatch, SetStateAction } from "react";
-
-interface PaginationComponentProps {
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-  siblingCount?: number;
-  pageSize: number;
-  setPageSize: Dispatch<SetStateAction<number>>;
-}
-
-type PaginationItemType = number | "ellipsis-left" | "ellipsis-right";
+import { PaginationComponentProps, PaginationItemType } from "./type";
+import SelectComponent from "../../atoms/select";
+import { selectOptions } from "./data";
 
 const buildPaginationItems = (
   currentPage: number,
@@ -162,27 +145,11 @@ const PaginationComponent = ({
         </PaginationItem>
 
         <PaginationItem>
-          <Select value={pageSize.toString()}>
-            <SelectTrigger className="w-full ">
-              <SelectValue />
-            </SelectTrigger>
-
-            <SelectContent className="dark:bg-dark-primary-lighter">
-              <SelectGroup>
-                {selectOptions.map((item) => (
-                  <SelectItem
-                    key={item.value}
-                    id={item.value}
-                    value={item.value}
-                    onClick={() => setPageSize(Number(item.value))}
-                    className="hover:bg-dark-gray-lighter/50"
-                  >
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+          <SelectComponent
+            onValueChange={(value) => setPageSize(Number(value))}
+            options={selectOptions}
+            value={pageSize.toString()}
+          />
         </PaginationItem>
       </PaginationContent>
     </Pagination>
@@ -190,10 +157,3 @@ const PaginationComponent = ({
 };
 
 export default PaginationComponent;
-
-const selectOptions = [
-  { label: "5", value: "5" },
-  { label: "10", value: "10" },
-  { label: "15", value: "15" },
-  { label: "20", value: "20" },
-];
