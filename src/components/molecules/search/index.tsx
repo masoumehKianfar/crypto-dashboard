@@ -3,7 +3,7 @@ import { Input } from "@/shadcn/components/ui/input";
 interface SearchComponentProps {
   searchInputValue: string;
   onSearch: (searchInputValue: string) => void;
-  placeHolder: string;
+  placeHolder?: string;
   inputClassName?: string;
 }
 

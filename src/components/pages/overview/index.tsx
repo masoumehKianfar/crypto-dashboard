@@ -20,7 +20,7 @@ const OverviewComponent = () => {
       </div>
 
       <div className="flex w-full lg:flex-row flex-col ">
-        <div className="w-full lg:mr-4 lg:border border-light-primary-light rounded-lg dark:bg-dark-gray-dark">
+        <div className="w-full lg:mr-4 lg:border border-light-primary-light rounded-lg dark:bg-dark-gray-dark overflow-auto">
           <p className="mb-6 text-light-primary-dark dark:text-dark-gray-lighter text-title p-2 lg:p-4 lg:mb-0">
             Top markets
           </p>
