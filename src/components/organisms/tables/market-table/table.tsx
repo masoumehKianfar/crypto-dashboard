@@ -17,6 +17,7 @@ import PaginationComponent from "@/src/components/molecules/pagination";
 import { useState } from "react";
 import stringSlicer from "@/src/utils/string-slicer";
 import { useRouter } from "next/navigation";
+import { Avatar, AvatarImage } from "@/shadcn/components/ui/avatar";
 
 interface TableMarketComponentProps {
   coins: CoinMarket[];
@@ -57,7 +58,9 @@ const TableMarketComponent = ({ coins }: TableMarketComponentProps) => {
 
                 <TableCell>
                   <div className="flex justify-start items-center">
-                    <img className="w-8 h-8 mr-4" src={item?.image} />
+                    <Avatar className="w-8 h-8 mr-2">
+                      <AvatarImage src={item?.image} alt={item?.image} />
+                    </Avatar>
 
                     <div className="flex flex-col justify-start items-start">
                       <p className="text-lg font-semibold" title={item?.name}>

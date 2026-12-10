@@ -1,3 +1,4 @@
+import { Avatar, AvatarImage } from "@/shadcn/components/ui/avatar";
 import { Card, CardContent } from "@/shadcn/components/ui/card";
 import { CoinMarket } from "@/src/types/global-type";
 import { compactUsdFormat } from "@/src/utils/compact-usd-format";
@@ -28,7 +29,9 @@ const ListMarketComponent = ({ coins }: ListMarketComponentProps) => {
 
               <div className="w-full flex justify-between items-center">
                 <div className="flex justify-start items-center mr-4">
-                  <img className="w-8 h-8 mr-2" src={item?.image} />
+                  <Avatar className="w-8 h-8 mr-2">
+                    <AvatarImage src={item?.image} alt={item?.image} />
+                  </Avatar>
 
                   <div className="flex flex-col justify-start items-start">
                     <div className="flex justify-between items-center">

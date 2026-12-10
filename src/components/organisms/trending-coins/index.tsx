@@ -1,5 +1,6 @@
 "use client";
 
+import { Avatar, AvatarImage } from "@/shadcn/components/ui/avatar";
 import { Card, CardContent } from "@/shadcn/components/ui/card";
 import { fetchData } from "@/src/lib/fetch-data";
 import { TrendingCoin } from "@/src/types/global-type";
@@ -9,10 +10,13 @@ import { useRouter } from "next/navigation";
 const TrendingCoinsComponent = () => {
   const { data } = useQuery({
     queryKey: ["trending"],
+
     queryFn: () => fetchData({ path: "/search/trending" }),
+
     staleTime: 60_000,
     refetchInterval: 60_000,
     refetchIntervalInBackground: false,
+
     retry: (failurecount, error) => {
       if (error instanceof Error && error.message.includes("429")) {
         return false;
@@ -38,10 +42,12 @@ const TrendingCoinsComponent = () => {
           <CardContent className="flex items-center justify-between p-4">
             <div className="flex items-center justify-center">
               {coin?.item?.large ? (
-                <img
-                  src={coin?.item?.large}
-                  className="h-7 w-7 rounded-full mr-4 "
-                />
+                <Avatar className="h-7 w-7 rounded-full mr-4 ">
+                  <AvatarImage
+                    src={coin?.item?.large}
+                    alt={coin?.item?.large}
+                  />
+                </Avatar>
               ) : (
                 <div className="w-7 h-7 rounded-full mr-4 bg-slate-50 border border-dark-primary-light"></div>
               )}
