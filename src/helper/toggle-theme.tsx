@@ -9,7 +9,6 @@ const ThemeToggle = () => {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
-
     const initialTheme: Theme = savedTheme === "dark" ? "dark" : "light";
 
     setTheme(initialTheme);
@@ -23,7 +22,6 @@ const ThemeToggle = () => {
     setTheme(newTheme);
 
     localStorage.setItem("theme", newTheme);
-
     document.documentElement.classList.toggle("dark", newTheme === "dark");
   };
 

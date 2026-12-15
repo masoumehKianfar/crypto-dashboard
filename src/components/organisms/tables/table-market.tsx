@@ -1,4 +1,8 @@
 "use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
 import {
   Table,
   TableBody,
@@ -7,28 +11,22 @@ import {
   TableHeader,
   TableRow,
 } from "@/shadcn/components/ui/table";
-
 import ResponsiveContainerchartComponent from "@/src/components/molecules/charts/responsive-container-chart";
-import { CoinMarket } from "@/src/types/global-type";
 import { compactUsdFormat } from "@/src/utils/compact-usd-format";
 import { isPositiveChange } from "@/src/utils/is-positive-change";
 import { usdFormats } from "@/src/utils/usd-formats";
-import { tableHeader } from "./header-data";
 import PaginationComponent from "@/src/components/molecules/pagination";
-import { useState } from "react";
 import stringSlicer from "@/src/utils/string-slicer";
-import { useRouter } from "next/navigation";
 import { Avatar, AvatarImage } from "@/shadcn/components/ui/avatar";
+import { CoinMarket } from "@/src/types/global-type";
+import { tableHeader } from "./header-data";
 
 interface TableMarketComponentProps {
   coins: CoinMarket[];
   showPagination?: boolean;
 }
 
-const TableMarketComponent = ({
-  coins,
-  showPagination = true,
-}: TableMarketComponentProps) => {
+const TableMarketsComponent = ({ coins }: TableMarketComponentProps) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
 
@@ -37,10 +35,7 @@ const TableMarketComponent = ({
   const safePage = Math.min(currentPage, totalPages);
   const startIndex = (safePage - 1) * pageSize;
 
-  const displayedCoins = showPagination
-    ? (coins?.slice(startIndex, startIndex + pageSize) ?? [])
-    : (coins ?? []);
-
+  const displayedCoins = coins?.slice(startIndex, startIndex + pageSize) ?? [];
   const router = useRouter();
 
   return (
@@ -62,7 +57,9 @@ const TableMarketComponent = ({
               <TableRow
                 key={item.id}
                 className="cursor-pointer"
-                onClick={() => router.push(`/markets/market?id=${item.id}`)}
+                onClick={() =>
+                  router.push(`/markets/coin-detail?id=${item.id}`)
+                }
               >
                 <TableCell>{item?.market_cap_rank}</TableCell>
 
@@ -127,19 +124,17 @@ const TableMarketComponent = ({
         </Table>
       </div>
 
-      {showPagination && (
-        <div className="py-2 border-t border-light-primary-light">
-          <PaginationComponent
-            currentPage={safePage}
-            totalPages={totalPages}
-            onPageChange={setCurrentPage}
-            pageSize={pageSize}
-            setPageSize={setPageSize}
-          />
-        </div>
-      )}
+      <div className="py-2 border-t border-light-primary-light">
+        <PaginationComponent
+          currentPage={safePage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+          pageSize={pageSize}
+          setPageSize={setPageSize}
+        />
+      </div>
     </div>
   );
 };
 
-export default TableMarketComponent;
+export default TableMarketsComponent;

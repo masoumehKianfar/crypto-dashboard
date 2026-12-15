@@ -9,10 +9,9 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/shadcn/components/ui/pagination";
-
-import { PaginationComponentProps, PaginationItemType } from "./type";
 import SelectComponent from "../../atoms/select";
 import { selectOptions } from "./data";
+import { PaginationComponentProps, PaginationItemType } from "./type";
 
 const buildPaginationItems = (
   currentPage: number,
@@ -22,19 +21,23 @@ const buildPaginationItems = (
   const totalNumbersToShow = siblingCount * 2 + 5;
   if (totalPages <= totalNumbersToShow) {
     const pages: number[] = [];
+
     for (let page = 1; page <= totalPages; page++) {
       pages.push(page);
     }
+
     return pages;
   }
 
   const leftSiblingIndex = Math.max(currentPage - siblingCount, 2);
+
   const rightSiblingIndex = Math.min(
     currentPage + siblingCount,
     totalPages - 1,
   );
 
   const showLeftEllipsis = leftSiblingIndex > 2;
+
   const showRightEllipsis = rightSiblingIndex < totalPages - 1;
 
   const items: PaginationItemType[] = [1];
@@ -60,6 +63,7 @@ const buildPaginationItems = (
   }
 
   items.push(totalPages);
+
   return items;
 };
 
@@ -74,10 +78,12 @@ const PaginationComponent = ({
   if (totalPages <= 1) return null;
 
   const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
+
   const items = buildPaginationItems(safeCurrentPage, totalPages, siblingCount);
 
   const handleSelectPage = (page: number) => {
     const clampedPage = Math.min(Math.max(1, page), totalPages);
+
     if (clampedPage !== safeCurrentPage) {
       onPageChange(clampedPage);
     }

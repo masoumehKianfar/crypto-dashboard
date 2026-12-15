@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import PriceChart from "@/src/components/molecules/charts/price-chart";
-
 import { Badge } from "@/shadcn/components/ui/badge";
 
 import {
@@ -10,19 +12,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shadcn/components/ui/card";
-
 import { fetchData } from "@/src/lib/fetch-data";
-
 import { compactUsdFormat } from "@/src/utils/compact-usd-format";
-
 import { usdFormats } from "@/src/utils/usd-formats";
-
-import { useQuery } from "@tanstack/react-query";
-
-import { useSearchParams } from "next/navigation";
-
-import { useState } from "react";
-
 import {
   Avatar,
   AvatarFallback,
@@ -30,7 +22,7 @@ import {
 } from "@/shadcn/components/ui/avatar";
 import stringSlicer from "@/src/utils/string-slicer";
 
-const MarketComponent = () => {
+const CoinDetailComponent = () => {
   const params = useSearchParams();
 
   const coinId = params.get("id");
@@ -113,10 +105,10 @@ const MarketComponent = () => {
                   ? "No description available."
                   : showMore
                     ? data?.description?.en
-                    : stringSlicer({ text: data?.description?.en, slice: 500 })}
+                    : stringSlicer({ text: data?.description?.en, slice: 150 })}
 
                 {data?.description?.en &&
-                  data?.description?.en.length > 500 && (
+                  data?.description?.en.length > 150 && (
                     <button
                       className="ml-1 text-caption text-light-primary-light hover:underline"
                       onClick={() => setShowMore(!showMore)}
@@ -199,4 +191,4 @@ const MarketComponent = () => {
   );
 };
 
-export default MarketComponent;
+export default CoinDetailComponent;

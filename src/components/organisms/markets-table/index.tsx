@@ -1,31 +1,26 @@
 "use client";
-import { useQuery } from "@tanstack/react-query";
-import { CoinMarket } from "@/src/types/global-type";
+
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import SearchComponent from "@/src/components/molecules/search";
-import TableMarketComponent from "./table";
-import ListMarketComponent from "../../../molecules/lists/market-list";
+import TableMarketsComponent from "../tables/table-market";
+import ListMarketComponent from "../../molecules/lists/market-list";
 import { fetchData } from "@/src/lib/fetch-data";
 import { isPositiveChange } from "@/src/utils/is-positive-change";
 import SelectComponent from "@/src/components/atoms/select";
-import { filterOptions } from "./filter-data";
+import { filterOptions } from "../tables/filter-data";
+import { CoinMarket } from "@/src/types/global-type";
 
-interface MarketTableComponentProps {
-  page?: number;
-  perPage?: number;
-  showPagination?: boolean;
-  showFilter?: boolean;
-}
+const MarketsTableComponent = () => {
+  const pathName = usePathname();
+  const showFilter = pathName.includes("markets") ? true : false;
 
-const MarketTableComponent = ({
-  page = 1,
-  perPage = 50,
-  showPagination,
-  showFilter = false,
-}: MarketTableComponentProps) => {
+  const page = 1;
+  const perPage = 50;
+
   const { data, isLoading } = useQuery({
     queryKey: ["market"],
-
     queryFn: () =>
       fetchData({
         path: `/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=${perPage}&page=${page}&sparkline=true&price_change_percentage=24h`,
@@ -53,31 +48,56 @@ const MarketTableComponent = ({
     : (data ?? []);
 
   if (showFilter) {
-    if (filterType === "positive") {
-      processedCoins = processedCoins.filter((item) =>
-        isPositiveChange({ value: item.price_change_percentage_24h }),
-      );
-    } else if (filterType === "negative") {
-      processedCoins = processedCoins.filter(
-        (item) =>
-          !isPositiveChange({ value: item.price_change_percentage_24h }),
-      );
-    } else if (filterType === "A-Z") {
-      processedCoins = [...processedCoins].sort((a, b) =>
-        a.name.localeCompare(b.name),
-      );
-    } else if (filterType === "Z-A") {
-      processedCoins = [...processedCoins].sort((a, b) =>
-        b.name.localeCompare(a.name),
-      );
-    } else if (filterType === "high-price") {
-      processedCoins = [...processedCoins].sort(
-        (a, b) => (b.current_price ?? 0) - (a.current_price ?? 0),
-      );
-    } else if (filterType === "low-price") {
-      processedCoins = [...processedCoins].sort(
-        (a, b) => (a.current_price ?? 0) - (b.current_price ?? 0),
-      );
+    switch (filterType) {
+      case "positive":
+        processedCoins = processedCoins.filter((item) =>
+          isPositiveChange({ value: item.price_change_percentage_24h }),
+        );
+
+        break;
+
+      case "negative":
+        processedCoins = processedCoins.filter(
+          (item) =>
+            !isPositiveChange({ value: item.price_change_percentage_24h }),
+        );
+
+        break;
+
+      case "A-Z":
+        processedCoins = [...processedCoins].sort((a, b) =>
+          a.name.localeCompare(b.name),
+        );
+
+        break;
+
+      case "Z-A":
+        processedCoins = [...processedCoins].sort((a, b) =>
+          b.name.localeCompare(a.name),
+        );
+
+        break;
+
+      case "high-price":
+        processedCoins = [...processedCoins].sort(
+          (a, b) => (b.current_price ?? 0) - (a.current_price ?? 0),
+        );
+
+        break;
+
+      case "low-price":
+        processedCoins = [...processedCoins].sort(
+          (a, b) => (a.current_price ?? 0) - (b.current_price ?? 0),
+        );
+
+        break;
+
+      default:
+        processedCoins = [...processedCoins].sort(
+          (a, b) => (a.market_cap_rank ?? 0) - (b.market_cap_rank ?? 0),
+        );
+
+        break;
     }
   }
 
@@ -109,10 +129,7 @@ const MarketTableComponent = ({
           </div>
 
           <div className="rounded-md border border-light-primary-light/50 overflow-hidden hidden lg:block">
-            <TableMarketComponent
-              coins={processedCoins}
-              showPagination={showPagination}
-            />
+            <TableMarketsComponent coins={processedCoins} />
           </div>
 
           <div className="lg:hidden max-h-[550px] overflow-y-auto">
@@ -126,4 +143,4 @@ const MarketTableComponent = ({
   );
 };
 
-export default MarketTableComponent;
+export default MarketsTableComponent;

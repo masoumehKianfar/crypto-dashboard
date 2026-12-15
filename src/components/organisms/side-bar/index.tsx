@@ -1,9 +1,9 @@
 "use client";
 
-import { Sheet, SheetContent } from "@/shadcn/components/ui/sheet";
-import { Dispatch, SetStateAction } from "react";
-import NavLinksComponent from "../../atoms/nav-links";
 import { usePathname } from "next/navigation";
+import { Dispatch, SetStateAction } from "react";
+import { Sheet, SheetContent } from "@/shadcn/components/ui/sheet";
+import NavLinksComponent from "../../atoms/nav-links";
 import { sideBarRoots } from "./data";
 
 interface SideBarComponentProps {

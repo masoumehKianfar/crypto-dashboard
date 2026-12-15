@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
 import { useQuery } from "@tanstack/react-query";
-
 import {
   Area,
   AreaChart,
@@ -12,28 +10,17 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-
 import { Button } from "@/shadcn/components/ui/button";
-
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
 } from "@/shadcn/components/ui/card";
-
 import { Skeleton } from "@/shadcn/components/ui/skeleton";
-
 import { fetchData } from "@/src/lib/fetch-data";
-
 import { DarkColors } from "@/src/theme/color";
-
-const timeRanges = [
-  { label: "1h", days: "1" },
-  { label: "1d", days: "1" },
-  { label: "7d", days: "7" },
-  { label: "30d", days: "30" },
-];
+import { timeRanges } from "./data";
 
 interface PriceChartProps {
   coinId: string | null;
@@ -45,7 +32,6 @@ const PriceChart = ({ coinId, symbol }: PriceChartProps) => {
 
   const { data, isLoading } = useQuery({
     queryKey: ["marketChart", coinId, selectedRange.label],
-
     queryFn: async () => {
       const response = await fetchData({
         path: `/coins/${coinId}/market_chart?vs_currency=usd&days=${selectedRange.days}`,
@@ -69,8 +55,10 @@ const PriceChart = ({ coinId, symbol }: PriceChartProps) => {
       if (error instanceof Error && error.message.includes("429")) {
         return false;
       }
+
       return failureCount < 1;
     },
+
     enabled: !!coinId,
   });
 
@@ -96,6 +84,7 @@ const PriceChart = ({ coinId, symbol }: PriceChartProps) => {
         <CardTitle className="text-body">
           {symbol.toUpperCase()}/USD Chart
         </CardTitle>
+
         <div className="flex gap-1 self-start sm:self-auto">
           {timeRanges.map((item) => (
             <Button
@@ -128,11 +117,13 @@ const PriceChart = ({ coinId, symbol }: PriceChartProps) => {
                 minTickGap={32}
                 tick={{ fontSize: 11 }}
               />
+
               <YAxis
                 domain={["auto", "auto"]}
                 width={65}
                 tick={{ fontSize: 11 }}
               />
+
               <Tooltip
                 contentStyle={{
                   backgroundColor: "#0b1824",
@@ -152,6 +143,7 @@ const PriceChart = ({ coinId, symbol }: PriceChartProps) => {
                   "Price",
                 ]}
               />
+
               <Area
                 type="monotone"
                 dataKey="price"

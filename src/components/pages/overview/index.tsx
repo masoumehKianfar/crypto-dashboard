@@ -1,7 +1,7 @@
-import CardsComponent from "../../molecules/cards";
+import CardsComponent from "../../organisms/info-card";
 import TitleComponent from "../../molecules/header-title";
-import MarketTableComponent from "../../organisms/tables/market-table";
 import TrendingCoinsComponent from "../../organisms/trending-coins";
+import MarketsTableComponent from "../../organisms/markets-table";
 
 const OverviewComponent = () => {
   return (
@@ -24,7 +24,8 @@ const OverviewComponent = () => {
           <p className="mb-6 text-light-primary-dark dark:text-dark-gray-lighter text-title p-2 lg:p-4 lg:mb-0">
             Top markets
           </p>
-          <MarketTableComponent />
+
+          <MarketsTableComponent />
         </div>
 
         <div className="lg:w-[320px] lg:shrink-0 lg:relative w-full lg:mt-0">

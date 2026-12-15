@@ -1,9 +1,9 @@
 import { Area, AreaChart, ResponsiveContainer } from "recharts";
-
 interface ResponsiveContainerchartProps {
   data: number[];
   positive: boolean;
 }
+
 const ResponsiveContainerchartComponent = ({
   data,
   positive,

@@ -9,7 +9,8 @@ interface cardInfoProps {
   title: string;
   value: string;
 }
-const CardInfo = ({ title, value }: cardInfoProps) => {
+
+const OverviewCardInfo = ({ title, value }: cardInfoProps) => {
   return (
     <Card className="border dark:shadow-inner dark:shadow-dark-gray-light/20 dark:bg-dark-gray-dark border-light-primary-light bg-light-gray-dark rounded-md h-full w-full lg:w-1/4">
       <CardHeader className="p-4">
@@ -19,6 +20,7 @@ const CardInfo = ({ title, value }: cardInfoProps) => {
           </p>
         </CardTitle>
       </CardHeader>
+
       <CardContent>
         <p className="text-title">{value}</p>
       </CardContent>
@@ -26,4 +28,4 @@ const CardInfo = ({ title, value }: cardInfoProps) => {
   );
 };
 
-export default CardInfo;
+export default OverviewCardInfo;

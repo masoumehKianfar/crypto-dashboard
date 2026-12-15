@@ -1,9 +1,9 @@
 "use client";
 
+import { PropsWithChildren, useState } from "react";
 import FooterComponent from "@/src/components/organisms/footer";
 import HeaderComponent from "@/src/components/organisms/header";
 import SideBarComponent from "@/src/components/organisms/side-bar";
-import { PropsWithChildren, useState } from "react";
 
 const Layout = ({ children }: PropsWithChildren) => {
   const [showSidebar, setShowSidebar] = useState<boolean>(false);

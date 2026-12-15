@@ -2,7 +2,7 @@
 
 import { fetchData } from "@/src/lib/fetch-data";
 import { useQuery } from "@tanstack/react-query";
-import CardInfo from "./card";
+import OverviewCardInfo from "../../molecules/cards/overview-card-info";
 import { compactUsdFormat } from "@/src/utils/compact-usd-format";
 import { perscentFormat } from "@/src/utils/percent-format";
 
@@ -23,22 +23,22 @@ const CardsComponent = () => {
 
   return (
     <div className="flex lg:flex-row flex-col gap-4">
-      <CardInfo
+      <OverviewCardInfo
         title="Market cap"
         value={compactUsdFormat({ value: data?.data?.total_market_cap?.usd })}
       />
 
-      <CardInfo
+      <OverviewCardInfo
         title="24h volume"
         value={compactUsdFormat({ value: data?.data?.total_volume?.usd })}
       />
 
-      <CardInfo
+      <OverviewCardInfo
         title="BTC dominance"
         value={`${data?.data?.market_cap_percentage?.btc?.toFixed(1) ?? 0}%`}
       />
 
-      <CardInfo
+      <OverviewCardInfo
         title="Cap change 24h"
         value={perscentFormat({
           value: data?.data?.market_cap_change_percentage_24h_usd,

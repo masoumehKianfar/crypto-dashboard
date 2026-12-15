@@ -1,10 +1,10 @@
+import { useRouter } from "next/navigation";
 import { Avatar, AvatarImage } from "@/shadcn/components/ui/avatar";
 import { Card, CardContent } from "@/shadcn/components/ui/card";
-import { CoinMarket } from "@/src/types/global-type";
 import { compactUsdFormat } from "@/src/utils/compact-usd-format";
 import { isPositiveChange } from "@/src/utils/is-positive-change";
 import { usdFormats } from "@/src/utils/usd-formats";
-import { useRouter } from "next/navigation";
+import { CoinMarket } from "@/src/types/global-type";
 
 interface ListMarketComponentProps {
   coins: CoinMarket[];
@@ -17,7 +17,7 @@ const ListMarketComponent = ({ coins }: ListMarketComponentProps) => {
     <>
       {coins?.map((item: CoinMarket) => (
         <Card
-          onClick={() => router.push(`/markets/market?id=${item.id}`)}
+          onClick={() => router.push(`/markets/coin-detail?id=${item.id}`)}
           key={item.id}
           className="mb-2 border rounded-md border-light-primary-light shadow-md p-2 w-full "
         >

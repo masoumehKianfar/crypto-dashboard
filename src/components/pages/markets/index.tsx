@@ -1,7 +1,7 @@
 "use client";
 
 import TitleComponent from "../../molecules/header-title";
-import MarketTableComponent from "../../organisms/tables/market-table";
+import MarketsTableComponent from "../../organisms/markets-table";
 
 const MarketsComponent = () => {
   return (
@@ -12,8 +12,9 @@ const MarketsComponent = () => {
           headTitleSize={`text-title lg:text-h3`}
         />
       </div>
+
       <div className=" border border-light-primary-light rounded-lg p-4 dark:bg-dark-gray-dark">
-        <MarketTableComponent showPagination={false} showFilter={true} />
+        <MarketsTableComponent />
       </div>
     </div>
   );
