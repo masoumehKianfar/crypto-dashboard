@@ -1,4 +1,4 @@
-export type CoinMarket = {
+type CoinMarket = {
   id: string;
   symbol: string;
   name: string;
@@ -11,7 +11,7 @@ export type CoinMarket = {
   sparkline_in_7d?: { price: number[] };
 };
 
-export type TrendingCoin = {
+type TrendingCoin = {
   item: {
     name: string;
     symbol: string;
@@ -20,3 +20,18 @@ export type TrendingCoin = {
     large: string;
   };
 };
+
+interface ExchangeHub {
+  id: string;
+  exchange: string;
+  branchName: string;
+  country: string;
+  city: string;
+  address: string;
+  lat: number;
+  lng: number;
+  website: string;
+  founded: number;
+}
+
+export type { CoinMarket, TrendingCoin, ExchangeHub };
