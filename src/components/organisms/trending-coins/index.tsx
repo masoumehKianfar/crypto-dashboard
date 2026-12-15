@@ -28,9 +28,8 @@ const TrendingCoinsComponent = () => {
   const router = useRouter();
 
   return (
-    <div className="overflow-auto hide-scrollbar h-[550px] lg:h-full lg:absolute lg:inset-0 lg:border lg:border-light-primary-light lg:dark:bg-dark-gray-dark lg:rounded-md p-4 border-t border-light-primary-light">
+    <div className="sm:overflow-auto sm:hide-scrollbar h-[550px] lg:h-full lg:absolute lg:inset-0 lg:border lg:border-light-primary-light lg:dark:bg-dark-gray-dark lg:rounded-md p-4 border-t border-light-primary-light">
       <p className="mb-6 text-subtitle">trending</p>
-
       {data?.coins?.map((coin: TrendingCoin) => (
         <Card
           onClick={() =>
@@ -67,7 +66,7 @@ const TrendingCoinsComponent = () => {
             </div>
           </CardContent>
         </Card>
-      ))}
+      ))}{" "}
     </div>
   );
 };

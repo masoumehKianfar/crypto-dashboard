@@ -12,8 +12,8 @@ const MarketsComponent = () => {
           headTitleSize={`text-title lg:text-h3`}
         />
       </div>
-      <div className="border border-light-primary-light rounded-lg p-4 dark:bg-dark-gray-dark">
-        <MarketTableComponent />
+      <div className=" border border-light-primary-light rounded-lg p-4 dark:bg-dark-gray-dark">
+        <MarketTableComponent showPagination={false} showFilter={true} />
       </div>
     </div>
   );

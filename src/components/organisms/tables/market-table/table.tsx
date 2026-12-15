@@ -7,6 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/shadcn/components/ui/table";
+
 import ResponsiveContainerchartComponent from "@/src/components/molecules/charts/responsive-container-chart";
 import { CoinMarket } from "@/src/types/global-type";
 import { compactUsdFormat } from "@/src/utils/compact-usd-format";
@@ -21,9 +22,13 @@ import { Avatar, AvatarImage } from "@/shadcn/components/ui/avatar";
 
 interface TableMarketComponentProps {
   coins: CoinMarket[];
+  showPagination?: boolean;
 }
 
-const TableMarketComponent = ({ coins }: TableMarketComponentProps) => {
+const TableMarketComponent = ({
+  coins,
+  showPagination = true,
+}: TableMarketComponentProps) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
 
@@ -31,7 +36,10 @@ const TableMarketComponent = ({ coins }: TableMarketComponentProps) => {
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
   const safePage = Math.min(currentPage, totalPages);
   const startIndex = (safePage - 1) * pageSize;
-  const paginatedCoins = coins?.slice(startIndex, startIndex + pageSize) ?? [];
+
+  const displayedCoins = showPagination
+    ? (coins?.slice(startIndex, startIndex + pageSize) ?? [])
+    : (coins ?? []);
 
   const router = useRouter();
 
@@ -42,13 +50,15 @@ const TableMarketComponent = ({ coins }: TableMarketComponentProps) => {
           <TableHeader>
             <TableRow>
               {tableHeader.map((header, index) => (
-                <TableHead key={index}>{header}</TableHead>
+                <TableHead className="text-left" key={index}>
+                  {header}
+                </TableHead>
               ))}
             </TableRow>
           </TableHeader>
 
           <TableBody>
-            {paginatedCoins?.map((item: CoinMarket) => (
+            {displayedCoins?.map((item: CoinMarket) => (
               <TableRow
                 key={item.id}
                 className="cursor-pointer"
@@ -111,24 +121,23 @@ const TableMarketComponent = ({ coins }: TableMarketComponentProps) => {
                     })}
                   />
                 </TableCell>
-
-                <TableCell>
-                  <button>*</button>
-                </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
       </div>
-      <div className="py-2 border-t border-light-primary-light">
-        <PaginationComponent
-          currentPage={safePage}
-          totalPages={totalPages}
-          onPageChange={setCurrentPage}
-          pageSize={pageSize}
-          setPageSize={setPageSize}
-        />
-      </div>
+
+      {showPagination && (
+        <div className="py-2 border-t border-light-primary-light">
+          <PaginationComponent
+            currentPage={safePage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+            pageSize={pageSize}
+            setPageSize={setPageSize}
+          />
+        </div>
+      )}
     </div>
   );
 };
