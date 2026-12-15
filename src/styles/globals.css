@@ -31,3 +31,7 @@
   width: 0;
   height: 0;
 }
+
+.clean-map .leaflet-tile-pane {
+  filter: grayscale(1) contrast(1.15) brightness(1.05);
+}
