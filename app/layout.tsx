@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import ReactQuery from "@/src/providers/react-query";
 import "@/src/styles/globals.css";
+import ErrorBoundary from "@/src/components/common/error-boundary/error-boundary";
+import ErrorFallback from "@/src/components/common/error-boundary/error-fallback";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +24,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} `}>
       <body className="bg-light-gray-light text-light-primary-dark dark:bg-dark-gray-darker dark:text-dark-gray-lighter overflow-hidden">
-        <ReactQuery>{children}</ReactQuery>
+        <ErrorBoundary fallBack={<ErrorFallback />}>
+          <ReactQuery>{children}</ReactQuery>
+        </ErrorBoundary>
       </body>
     </html>
   );
