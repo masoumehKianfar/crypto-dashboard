@@ -2,6 +2,7 @@
 import ThemeToggle from "@/src/helper/toggle-theme";
 import NavigationMenuComponent from "./navigation-menu";
 import { Dispatch, SetStateAction } from "react";
+import { Menu, Wallet } from "lucide-react";
 interface HeaderMenuProps {
   showSidebar: boolean;
   setShowSidebar: Dispatch<SetStateAction<boolean>>;
@@ -18,15 +19,17 @@ const HeaderComponent = ({ showSidebar, setShowSidebar }: HeaderMenuProps) => {
         className="flex lg:hidden items-center justify-start w-1/3"
         onClick={() => setShowSidebar(!showSidebar)}
       >
-        menu
+        <Menu />
       </div>
 
       <div className="flex items-center justify-center w-1/3">
-        <div className="w-8 h-8 flex items-center justify-center bg-light-primary-light rounded-full mr-1">
-          A
+        <div className="w-8 h-8 flex items-center justify-center bg-dark-success-light text-dark-success-dark rounded-lg">
+          <Wallet className="m-2" />
         </div>
 
-        <div>Aurora markets</div>
+        <p className="text-bodySm lg:text-subtitle ml-2 font-bold">
+          Aurora markets
+        </p>
       </div>
 
       <div className="flex justify-end w-1/3">

@@ -1,5 +1,6 @@
 "use client";
 
+import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type Theme = "light" | "dark";
@@ -27,7 +28,11 @@ const ThemeToggle = () => {
 
   return (
     <button onClick={toggleTheme}>
-      {theme === "light" ? "🌙 Dark" : "☀️ Light"}
+      {theme === "light" ? (
+        <Moon className="border-2 border-light-primary-light text-light-primary-light p-1 w-8 h-8 rounded-lg" />
+      ) : (
+        <Sun className="border-2 border-dark-gray-light text-dark-gray-light p-1 w-8 h-8 rounded-lg" />
+      )}
     </button>
   );
 };
