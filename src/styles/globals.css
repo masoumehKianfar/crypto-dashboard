@@ -18,18 +18,30 @@
     );
 }
 
-.hide-scrollbar {
-  scrollbar-width: none;
+@layer utilities {
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  .hide-scrollbar::-moz-scrollbar {
+    width: 0;
+    height: 0;
+  }
 }
 
-.hide-scrollbar::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
-
-.hide-scrollbar::-moz-scrollbar {
-  width: 0;
-  height: 0;
+@layer utilities {
+  .show-scrollbar {
+    -ms-overflow-style: auto;
+    scrollbar-width: auto;
+  }
+  .show-scrollbar::-webkit-scrollbar {
+    display: block;
+  }
 }
 
 .clean-map .leaflet-tile-pane {
