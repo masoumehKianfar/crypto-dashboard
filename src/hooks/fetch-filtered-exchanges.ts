@@ -1,4 +1,4 @@
-import { exchangesHubsData } from "../components/organisms/ExchangesExplorer/data";
+import { exchangesHubsData } from "../components/organisms/exchanges-explorer/data";
 import { ExchangeHub } from "../types/global-type";
 import { ExchangeFilters } from "./use-exchages";
 

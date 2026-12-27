@@ -1,5 +1,5 @@
 import TitleComponent from "../../molecules/header-title";
-import ExchangesExplorer from "../../organisms/ExchangesExplorer";
+import ExchangesExplorer from "../../organisms/exchanges-explorer";
 import "leaflet/dist/leaflet.css";
 
 const ExchangesHubComponent = () => {
