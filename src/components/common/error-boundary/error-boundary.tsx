@@ -1,10 +1,10 @@
 "use client";
 
 import { Component } from "react";
-import { ErrorBoundaryState, ErrorBoundrayProps } from "./type";
+import { ErrorBoundaryState, ErrorBoundaryProps } from "./type";
 
 export default class ErrorBoundary extends Component<
-  ErrorBoundrayProps,
+  ErrorBoundaryProps,
   ErrorBoundaryState
 > {
   state: ErrorBoundaryState = { hasError: false };

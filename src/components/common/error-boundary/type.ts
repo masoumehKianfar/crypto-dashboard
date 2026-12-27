@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-interface ErrorBoundrayProps {
+interface ErrorBoundaryProps {
   children: ReactNode;
   fallBack: ReactNode;
 }
@@ -9,4 +9,4 @@ interface ErrorBoundaryState {
   hasError: boolean;
 }
 
-export type { ErrorBoundrayProps, ErrorBoundaryState };
+export type { ErrorBoundaryProps, ErrorBoundaryState };
