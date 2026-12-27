@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useExchangeHubs } from "@/src/hooks/use-exchages";
+import { useExchangeHubs } from "@/src/hooks/use-exchanges";
 import dynamic from "next/dynamic";
 import ExchangeHubFilters from "./filters";
 import ExchangesHubSidebar from "./sidebar";

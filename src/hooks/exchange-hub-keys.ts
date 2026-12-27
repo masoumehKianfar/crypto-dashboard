@@ -1,4 +1,4 @@
-import { ExchangeFilters } from "./use-exchages";
+import { ExchangeFilters } from "./use-exchanges";
 
 export const exchangeHubKeys = {
   all: ["exchange-hubs"] as const,

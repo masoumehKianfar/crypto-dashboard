@@ -1,6 +1,6 @@
 import { exchangesHubsData } from "../components/organisms/exchanges-explorer/data";
 import { ExchangeHub } from "../types/global-type";
-import { ExchangeFilters } from "./use-exchages";
+import { ExchangeFilters } from "./use-exchanges";
 
 export const fetchFilteredExchanges = async (
   filters: ExchangeFilters,

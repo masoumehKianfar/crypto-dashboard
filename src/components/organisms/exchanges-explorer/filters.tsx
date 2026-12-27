@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/shadcn/components/ui/card";
 import { Input } from "@/shadcn/components/ui/input";
 import { Dispatch, SetStateAction, useMemo } from "react";
 
-import { ExchangeFilters } from "@/src/hooks/use-exchages";
+import { ExchangeFilters } from "@/src/hooks/use-exchanges";
 import { UseQueryResult } from "@tanstack/react-query";
 import { exchangesHubsData } from "./data";
 import { ExchangeHub } from "@/src/types/global-type";
